@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🛒 Useless Shopping Site</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-left">
+            <a href="{{ url_for('index') }}" class="header-logo">
+                <h1>🛒 ShopEasy</h1>
+            </a>
+        </div>
+        <div class="header-center">
+            <form id="search-form" class="wide-search" action="{{ url_for('search') }}" method="get">
+                <input type="text" id="search-input" name="query" placeholder="Search for products..." />
+                <button type="submit">🔍</button>
+            </form>
+        </div>
+        <div class="header-right">
+            <a href="#">Your Account</a>
+            <a href="#">
+                <span class="cart-icon">🛒</span>
+                Cart (0)
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="carousel-container">
+            <button class="arrow left-arrow">‹</button>
+            <div class="carousel-items">
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/600x250?text=Gaming+Gear" alt="Gaming Gear">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/600x250?text=New+Launches" alt="New Launches">
+                </div>
+                <div class="carousel-item">
+                    <img src="https://via.placeholder.com/600x250?text=Top+Deals" alt="Top Deals">
+                </div>
+            </div>
+            <button class="arrow right-arrow">›</button>
+        </div>
+
+        <section id="products-container" class="products-grid">
+            {% for product in products.values() %}
+            <div class="product-card">
+                <a href="{{ url_for('product_page', product_id=product.id) }}">
+                    <img src="{{ product.image }}" alt="{{ product.name }}">
+                    <h3>{{ product.name }}</h3>
+                    <p>Price: ${{ product.price }}</p>
+                </a>
+            </div>
+            {% endfor %}
+        </section>
+
+        <div class="related-products">
+            <h2>Related to items you've viewed</h2>
+            <div class="carousel-container-horizontal">
+                <button class="scroll-arrow left">‹</button>
+                <div class="carousel-track">
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 1">
+                        <p>Useless Item 1</p>
+                    </div>
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 2">
+                        <p>Useless Item 2</p>
+                    </div>
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 3">
+                        <p>Useless Item 3</p>
+                    </div>
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 4">
+                        <p>Useless Item 4</p>
+                    </div>
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 5">
+                        <p>Useless Item 5</p>
+                    </div>
+                    <div class="product-card-small">
+                        <img src="https://via.placeholder.com/150" alt="Item 6">
+                        <p>Useless Item 6</p>
+                    </div>
+                </div>
+                <button class="scroll-arrow right">›</button>
+            </div>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+/* General page and typography */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f3f3f3;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+/* --- Header --- */
+.main-header {
+    background-color: #131921;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-logo {
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.header-center {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.wide-search {
+    display: flex;
+    width: 100%;
+    max-width: 700px;
+}
+
+#search-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    outline: none;
+}
+
+.wide-search button {
+    padding: 12px 18px;
+    border: none;
+    background-color: #febd69;
+    color: #131921;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.header-right a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.cart-icon {
+    font-size: 20px;
+}
+
+/* --- Main Content Layout --- */
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* --- Top Carousel Section (Larger Size) --- */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px; 
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    height: 350px; 
+}
+
+.carousel-items {
+    display: flex;
+    width: 300%;
+    transition: transform 0.5s ease-in-out;
+    height: 100%; 
+}
+
+.carousel-item {
+    width: 100%;
+    flex-shrink: 0;
+    height: 100%; 
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%; 
+    display: block;
+    object-fit: cover; 
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 18px; 
+    cursor: pointer;
+    z-index: 10;
+    font-size: 2rem; 
+    border-radius: 50%;
+}
+
+.left-arrow {
+    left: 20px; 
+}
+
+.right-arrow {
+    right: 20px; 
+}
+
+
+/* --- Product Grid --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.product-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    font-size: 1.2em;
+    color: #007185;
+}
+
+.product-card p {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #B12704;
+}
+
+/* --- Related Products Carousel --- */
+.related-products {
+    margin: 40px 0;
+}
+
+.related-products h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.carousel-container-horizontal {
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: scroll;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 10px 0;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.product-card-small {
+    flex-shrink: 0;
+    width: 150px;
+    text-align: center;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.product-card-small img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.product-card-small p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #ccc;
+    font-size: 2em;
+    padding: 5px 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.scroll-arrow.left {
+    left: 0;
+}
+
+.scroll-arrow.right {
+    right: 0;
+}
+
+/* --- Product Page --- */
+.product-page-main {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-page-image img {
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+}
+
+.product-page-details {
+    flex-grow: 1;
+}
+
+.product-page-details h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    font-size: 2em;
+    color: #B12704;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.product-description {
+    font-size: 1.1em;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.product-buttons a {
+    text-decoration: none;
+}
+
+.product-buttons button {
+    padding: 12px 24px;
+    margin-right: 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-btn {
+    background-color: #ff9900;
+    color: #131921;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #e68a00;
+}
+
+.buy-now-btn {
+    background-color: #ff0000;
+    color: white;
+}
+
+.buy-now-btn:hover {
+    background-color: #cc0000;
+}
+
+.emi-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.emi-btn:hover {
+    background-color: #0056b3;
+}
+
+.emi-details {
+    margin-top: 20px;
+    font-style: italic;
+    color: #555;
+}
+
+.message-page {
+    text-align: center;
+    padding: 50px;
+    background-color: white;
+    max-width: 600px;
+    margin: 50px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
